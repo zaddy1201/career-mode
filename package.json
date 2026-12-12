@@ -1,0 +1,28 @@
+{
+  "name": "career-mode",
+  "version": "1.0.0",
+  "description": "Football career RPG: academy to legend.",
+  "main": "main.js",
+  "author": "Vedant Nerurkar",
+  "license": "UNLICENSED",
+  "scripts": {
+    "start": "electron .",
+    "dist:win": "electron-builder --win",
+    "dist:mac": "electron-builder --mac",
+    "dist:linux": "electron-builder --linux",
+    "serve": "npx http-server app -p 8080"
+  },
+  "build": {
+    "appId": "com.vedant.careermode",
+    "productName": "Career Mode",
+    "files": ["main.js", "app/**/*", "build/icon.png"],
+    "directories": { "buildResources": "build", "output": "dist" },
+    "win": { "icon": "build/icon.ico", "target": ["nsis", "portable"] },
+    "mac": { "icon": "build/icon.png", "category": "public.app-category.games", "target": ["dmg"] },
+    "linux": { "icon": "build/icon.png", "category": "Game", "target": ["AppImage"] }
+  },
+  "devDependencies": {
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0"
+  }
+}
